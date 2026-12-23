@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RigProof.App/RigProof.App.csproj" />
+    <Project Path="src/RigProof.Cli/RigProof.Cli.csproj" />
+    <Project Path="src/RigProof.Core/RigProof.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RigProof.Core.Tests/RigProof.Core.Tests.csproj" />
+  </Folder>
+</Solution>

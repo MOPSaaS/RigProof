@@ -1,0 +1,30 @@
+# Build output
+bin/
+obj/
+dist/
+TestResults/
+
+# Reports contain the tested machine's serial number
+Reports/
+reports/
+
+# IDE and OS
+.vs/
+.vscode/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+
+# Secrets and signing material
+.env
+*.pfx
+*.snk
+
+# Local assistant and project notes (this repo is public)
+.claude/
+CLAUDE.md
+STATE.md
+BACKLOG.md
+FEATURES.md
+journal/

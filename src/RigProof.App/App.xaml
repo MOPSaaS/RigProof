@@ -1,0 +1,19 @@
+<Application x:Class="RigProof.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctl="clr-namespace:RigProof.App.Controls"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme/Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <ctl:StatusToBrushConverter x:Key="StatusBrush"/>
+            <ctl:StatusToTextConverter x:Key="StatusText"/>
+            <ctl:SeverityToBrushConverter x:Key="SeverityBrush"/>
+            <ctl:VerdictToBrushConverter x:Key="VerdictBrush"/>
+            <ctl:VisibleWhenConverter x:Key="VisibleWhen"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
