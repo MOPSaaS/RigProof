@@ -1,0 +1,48 @@
+name: Release
+
+# Pushing a tag such as v1.0.0 builds RigProof.exe from that commit and publishes it as a release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check the tag matches the app version
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content src/RigProof.App/RigProof.App.csproj)).Project.PropertyGroup.Version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag $env:GITHUB_REF_NAME does not match version $version." }
+
+      - name: Test and publish
+        shell: pwsh
+        run: ./build.ps1
+
+      - name: Create the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $hash = (Get-FileHash dist/RigProof.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  RigProof.exe" | Set-Content dist/RigProof.exe.sha256
+          $notes = @"
+          Download **RigProof.exe**, copy it to a USB stick and run it on the machine you want to check. Windows 10 (2004 or later) or Windows 11, 64-bit. No installation needed.
+
+          The exe is not code-signed, so SmartScreen may warn on first run: choose **More info**, then **Run anyway**. Run it as administrator for the full drive health check.
+
+          Built by GitHub Actions from this tag. SHA-256: ``$hash``
+
+          Made by [SouthOpsForge](https://southopsforge.com).
+          "@
+          gh release create $env:GITHUB_REF_NAME dist/RigProof.exe dist/RigProof.exe.sha256 --title "RigProof $env:GITHUB_REF_NAME" --notes $notes --verify-tag
+          if ($LASTEXITCODE -ne 0) { throw 'Creating the release failed.' }
